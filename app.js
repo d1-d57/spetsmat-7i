@@ -288,7 +288,7 @@
       (ZHO ? p('data-s="zh"', rezhim === "zh", "Журнал") : "");
   }
 
-  function temaKursa(m) { return m.blok ? (m.blok_n ? m.blok_n + " " : "") + m.blok : m.tema || ""; }
+  function temaKursa(m) { return m.pdf ? m.tema : m.blok ? (m.blok_n ? m.blok_n + " " : "") + m.blok : m.tema || ""; }
   function zhurnal() {
     if (filtr !== "vse") {
       var r = RAB.filter(function (x) { return x.vidR === filtr; }).sort(function (a, b) { return a.zan < b.zan ? 1 : a.zan > b.zan ? -1 : b.nomR - a.nomR; });
@@ -756,6 +756,9 @@
     var probs = nomera.map(function (n) { return po[pok][n]; }).filter(Boolean), n = naz(m);
     var h = '<div class="l-shapka"><div><h1 class="l-zag">' + (n ? '<span class="l-kod">' + e(kod(m)) + "</span> " + e(n) : e(kod(m))) + "</h1>" +
       '<div class="l-meta">' + meta + "</div></div>" + pravo(m) + knopkaSetki(m, "l-setka") + "</div>" + polosa(m, probs) + skanBlok(m);
+    if (/^https:\/\/d1-d57\.github\.io\/spetsmat-7i\/materialy\/[a-z0-9-]+\.pdf$/.test(m.pdf || "")) {
+      h += '<p><a class="knopka vtor" href="' + e(m.pdf) + '" target="_blank" rel="noopener">Открыть листок (PDF)</a></p>';
+    }
     function ryady(f) { return oba.map(f).join("") + zagDop + dop.map(f).join(""); }
     if (vv.length > 1) {
       h += '<div class="vsw" role="tablist">' + vv.map(function (v) {
