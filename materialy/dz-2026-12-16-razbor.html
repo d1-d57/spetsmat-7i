@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ДЗ4. Разбор · 7И</title><style>
+:root { color-scheme: light dark; }
+body { margin: 0 auto; max-width: 46rem; padding: 1.3rem 1rem 3rem;
+       font: 1.0625rem/1.55 system-ui, sans-serif; color: CanvasText; background: Canvas; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { margin: 1.1rem 0 .45rem; font-size: clamp(1.65rem, 6vw, 2.4rem); }
+h2 { margin: 1.8rem 0 .55rem; }
+h3 { margin: 1.35rem 0 .55rem; }
+.meta { color: GrayText; margin: 0 0 1.3rem; }
+nav { display: flex; flex-wrap: wrap; gap: .45rem 1.15rem; }
+li { margin-block: .45rem; }
+ol { padding-inline-start: 1.55rem; }
+li p { margin-block: .35rem; }
+.exercise { border-top: 1px solid GrayText; margin-top: 1.15rem; padding-bottom: .15rem; }
+.condition { padding-inline-start: .8rem; border-inline-start: .15rem solid GrayText; }
+.condition p { margin-block: .4rem; }
+@media print { nav { display: none; } body { padding: 0; font-size: 11pt; } }
+</style></head>
+<body><header><h1>ДЗ4. Разбор</h1><p class="meta">7И · 16 декабря 2026 года</p><nav aria-label="Материалы"><a href="../">Журнал 7И</a></nav></header><main><section class="exercise" id="dz-1"><h3>№1</h3><div class="condition"><p>Поликарп и Коля составили по пятизначному числу из пяти разных чётных цифр. У Поликарпа получилось наименьшее возможное число. Колино число больше, но разница меньше 100. Какие числа они получили?</p>
+</div><p><strong>20468 и 20486.</strong> При изменении одной из первых трёх цифр следующее возможное начало — 206. В пределах 100 остаётся только переставить 6 и 8.</p>
+</section><section class="exercise" id="dz-2"><h3>№2</h3><div class="condition"><p>Найдите все трёхзначные числа, которые в 20 раз больше суммы своих цифр.</p>
+</div><p><strong>Только 180.</strong> Искомое число делится на 20, поэтому оканчивается на 0. Пусть a — цифра сотен, b — цифра десятков. Из 100a + 10b = 20(a + b) получаем b = 8a. При a ≥ 2 имеем b ≥ 16, а b — цифра. Поэтому a = 1 и b = 8. Проверка: 180 = 20 · (1 + 8 + 0).</p>
+</section><section class="exercise" id="dz-3"><h3>№3</h3><div class="condition"><p>Трёхзначное число сложили с числом, полученным при чтении его цифр справа налево. Могут ли все цифры суммы быть нечётными?</p>
+</div><p><strong>Да.</strong> 825 + 528 = 1353. Перенос из единиц делает цифру десятков нечётной.</p>
+</section><section class="exercise" id="dz-4"><h3>№4</h3><div class="condition"><p>Найдите все решения ребуса <strong>ТЫ + ТЫ + ТЫ = ВЫ</strong>. Разным буквам соответствуют разные цифры. Числа ТЫ и ВЫ двузначные.</p>
+</div><p><strong>3 · 10 = 30, 3 · 15 = 45, 3 · 20 = 60, 3 · 25 = 75, 3 · 30 = 90.</strong> Цифра единиц сохраняется при утроении, поэтому это 0 или 5. В обоих случаях перебираем цифру десятков с учётом двузначности результата.</p>
+</section><section class="exercise" id="dz-5"><h3>№5</h3><div class="condition"><p>Из четырёхзначного числа с попарно различными цифрами от 0 до 6 стёрли цифру сотен. Число уменьшилось на 4200. Сколько таких исходных чисел?</p>
+</div><p><strong>20.</strong> Если a, b — цифры тысяч и сотен, то 900a + 100b = 4200. Единственная пара — 4 и 6. Для десятков остаётся пять цифр, для единиц четыре.</p>
+</section></main></body></html>

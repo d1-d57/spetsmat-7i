@@ -1713,8 +1713,21 @@
     return '<p class="svyaz">' + (svyaz.zanovo ? "Журнал на " + kogda + ". Открой его заново из бота, чтобы обновить"
       : "Связь притормозила — попробую сама через 2 минуты. Журнал на " + kogda) + "</p>";
   }
+  function materialyDekabrya() {
+    var ssylki = [
+      ["kr-2026-12-22-usloviya.html", "22.12", "Контрольная. Условия А и Б"],
+      ["kr-2026-12-22-resheniya.html", "22.12", "Контрольная. Решения А и Б"],
+      ["dz-2026-12-16-razbor.html", "16.12", "ДЗ4. Разбор"]
+    ];
+    return '<h2 class="tema">Материалы декабря</h2><nav class="rab" aria-label="Материалы декабря">' + ssylki.map(function (s) {
+      return '<a class="r" href="materialy/' + s[0] + '"><span class="kd">' + s[1] +
+        '</span><span class="t"><span class="naz">' + s[2] + '</span></span></a>';
+    }).join("") + "</nav>";
+  }
   function risujSpisok() {
-    spisok.innerHTML = strokaSvyazi() + privet("privet") + (rezhim === "sm" ? srednij("v-uglu") + chipy() + zhurnal() : rezhim === "zh" ? zhurnalOcenok() : kruzhok()) +
+    spisok.innerHTML = strokaSvyazi() + privet("privet") + (rezhim === "sm"
+      ? srednij("v-uglu") + chipy() + (filtr === "vse" ? materialyDekabrya() : "") + zhurnal()
+      : rezhim === "zh" ? zhurnalOcenok() : kruzhok()) +
       '<div class="kot-konec">' + kotSPrivetom() + "</div>" + '<button class="k-zhurnal" data-k-zhurnal="1">‹ Журнал</button>';
   }
   function nastrojkiHtml() {
